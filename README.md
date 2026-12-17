@@ -3,9 +3,11 @@
 [![CI](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 The CI badge shows the build of the current `main` (strict build, the Challenge, and the axioms of
-the 48 theorems). The local verification is in the [report](FORMALIZATION_REPORT.md#verification).
-The official check by [Palomar](https://github.com/PalomarRegistry), a registry of Lean
-formalizations, had not been run on 17 December 2026.
+the 48 theorems). On 17 December 2026, the full preflight of
+[Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations,
+[passed on commit `53a0ac5`](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/runs/50145397119);
+later commits change documentation only. Details are in the
+[report](FORMALIZATION_REPORT.md#verification).
 
 Lean 4 and Mathlib formalization of *Triangulating stable laminations* by Igor Kortchemski and Cyril
 Marzouk, *Electronic Journal of Probability* 21 (2016), no. 11, 1–31,
@@ -55,8 +57,8 @@ the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper).
 
 **Compared statements.** [Challenge.lean](Challenge.lean) states Theorems 1.1, 1.4 and 3.4 with
 Mathlib alone, including the definitions of the stable excursion and of the limits, so that they can
-be read without the rest of the project. Lean's Comparator, a program run locally (see the
-[report](FORMALIZATION_REPORT.md#verification)), has checked that the theorems proved here are exactly
+be read without the rest of the project. Lean's Comparator, a program run locally and in
+the Palomar preflight, has checked that the theorems proved here are exactly
 these. The other statements use definitions of random-trees-lean: they are
 proved here but not compared.
 

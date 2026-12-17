@@ -129,8 +129,9 @@ review:
     replay of the Solution by leanchecker and NanoDa. The statements were audited
     by agents of two model families and approved by the author before the proofs,
     and have not changed since. The main proofs were audited by independent
-    agents, the others only checked by the kernel. The official Palomar preflight
-    had not been run on that date.
+    agents, the others only checked by the kernel. On the same day, the CI
+    and the full mechanical Palomar preflight, run by the maintainer, passed on
+    commit 53a0ac5; later commits change documentation only.
 alignment:
   namespace: TriangulatingStableLaminations
   statements:

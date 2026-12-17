@@ -168,10 +168,11 @@ A different Lean proof does not check the corresponding argument of the paper.
 
 - **Pins:** Lean 4.35.0; Mathlib v4.35.0, commit `56a005855ea17e0b0958f73ec801ae140b0a1679`;
   random-trees-lean v1.1.0, commit `099711584b85c3fbd80ed0601fe9f370fe074f5f`.
-- **Checked sources.** The checks below are local runs of 17 December 2026 on the Lean sources,
-  scripts and configuration of this repository's first commit. The build, the axioms and `lake
-  comparator` were run in a fresh clone, with random-trees-lean built from source. Only documentation
-  was edited between these runs and that commit.
+- **Checked revisions.** The local checks below were run on 17 December 2026 on the Lean sources,
+  scripts and configuration of this repository's first commit, `53a0ac5`; only documentation was
+  edited between these runs and that commit. The build, the axioms and `lake comparator` were run in a
+  fresh clone, with random-trees-lean built from source. The CI and the Palomar preflight ran the same
+  day on `53a0ac5`. All later commits change documentation only.
 - **Build and axioms.** The commands of the README pass, with warnings as errors for the library and
   the Solution. Each of the 48 theorems depends on no axiom other than `propext`, `Classical.choice`
   and `Quot.sound`.
@@ -180,9 +181,18 @@ A different Lean proof does not check the corresponding argument of the paper.
   [comparator.json](comparator.json), which are Theorems 1.1, 1.4 and 3.4 and the facts used in their
   definitions, have the statements of the Challenge, use only the permitted axioms, and are accepted by
   Lean's kernel. `scripts/local_compare.py` also passes, with a replay of the exported Solution by
-  `leanchecker` and by NanoDa, an independent checker.
-- **Not run:** the official preflight of [Palomar](https://github.com/PalomarRegistry), a registry of
-  Lean formalizations, had not been run on that date.
+  `leanchecker` and by NanoDa, an independent checker. These are local runs.
+- **CI.** The [run on `53a0ac5`](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/runs/50145327988)
+  passed: strict build of the library and the Solution, the Challenge, and the axioms of the 48
+  theorems.
+- **Palomar preflight.** The full mechanical preflight of
+  [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations,
+  [passed on `53a0ac5`](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/runs/50145397119)
+  (pipeline commit `371b10270cd842146ac1d535cfa756092da526ff`). It rebuilt the Solution in a
+  sandbox; `lake comparator` accepted the 88 declarations with Lean's kernel, and the independent
+  checkers con-ron and NanoDa accepted the exported Solution. Its only warning is that the Challenge is
+  longer than the preferred size. The maintainer ran it with Palomar's public workflow: it is distinct
+  from Palomar's own verification of a submitted commit.
 - **Statements.** Independent agents of two model families audited the 48 statements against the paper.
   Most of those outside the remarks were also read back by agents that saw only the Lean text. The
   author approved all of them, corrections included, before the proofs began. A comparison of the
