@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Triangulating stable laminations: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/triangulating-stable-laminations
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - noncrossing trees
+  - simply generated trees
+  - geodesic laminations
+  - stable laminations
+abstract: >-
+  Lean 4 formalization of "Triangulating stable laminations" by Igor Kortchemski
+  and Cyril Marzouk (Electron. J. Probab. 21 (2016), no. 11). Every theorem,
+  proposition, lemma and corollary of the paper, and the precise claims of most
+  remarks, are stated and proved, with the corrections that the report records.
+  The main results are the convergence in law of simply generated noncrossing
+  trees to triangulated stable laminations (Theorem 1.1), the asymptotic number
+  of noncrossing trees with constrained degrees (Theorem 1.4) and the Hausdorff
+  dimensions of triangulated stable laminations and of their endpoints (Theorem 3.4). The proofs use only the axioms
+  propext, Classical.choice and Quot.sound. Produced with AI assistance; the
+  Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "Triangulating stable laminations"
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+      - family-names: Marzouk
+        given-names: Cyril
+    journal: Electronic Journal of Probability
+    volume: 21
+    issue: "11"
+    year: 2016
+    start: 1
+    end: 31
+    doi: 10.1214/16-EJP4559
+    url: https://doi.org/10.1214/16-EJP4559

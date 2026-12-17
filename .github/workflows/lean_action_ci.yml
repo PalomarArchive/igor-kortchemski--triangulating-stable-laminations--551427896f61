@@ -1,0 +1,73 @@
+name: Lean build and axiom check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+          tool-cache: false
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          build: 'true'
+          use-mathlib-cache: 'true'
+          test: 'false'
+          lint: 'false'
+      - name: Build the library and the Solution with warnings as errors
+        run: lake build --wfail TriangulatingStableLaminations Solution
+      - name: Elaborate the Challenge (its sorries are deliberate holes)
+        run: lake build Challenge
+      - name: Check the axioms of the 48 theorems
+        run: |
+          set -euo pipefail
+          names="
+            isAttracted_of_finiteVariance isAttracted_of_tail theorem1_1 theorem1_1_sizes
+            dimH_uniformTriangulation longestChord_noncrossingTreeCompacts corollary1_2
+            longestChord_brownianTriangulation corollary1_3 corollary1_3_longestChord
+            theorem1_4_root theorem1_4 proposition2_1 proposition2_1_shape
+            proposition2_1_left proposition3_1 ae_isCodingPath theorem3_4 proposition4_1
+            corollary4_2 corollary4_3 lemma4_5_i lemma4_5_ii proposition4_6 theorem4_7
+            theorem5_1 theorem5_1_exists theorem5_4 proposition5_6 lemma5_7_i lemma5_7_ii
+            lemma5_7_iii remark3_2 remark3_3_square remark3_3_triangulated remark3_5_stable
+            remark3_5_triangulated remark3_5_dimensions remark5_2_critical remark5_2_Psi
+            remark5_2_mean remark5_2_exists remark5_3 remark5_5 remark5_5_trees remark5_8
+            remark5_9 remark5_9_height
+            "
+          {
+            echo 'import TriangulatingStableLaminations'
+            for n in $names; do echo "#print axioms TriangulatingStableLaminations.$n"; done
+          } > "$RUNNER_TEMP/Axioms.lean"
+          lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 -I - "$RUNNER_TEMP/axioms.log" 48 <<'EOF'
+          import re
+          import sys
+
+          text = open(sys.argv[1], encoding="utf-8").read()
+          expected = int(sys.argv[2])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = [n for n, axs in found if not {a.strip() for a in axs.split(",") if a.strip()} <= allowed]
+          if bad or len(found) != expected:
+              sys.exit(f"axiom check failed: {len(found)} of {expected} declarations reported; outside {sorted(allowed)}: {bad}")
+          print(f"{expected} declarations use only {sorted(allowed)}")
+          EOF
+
+# This workflow builds and checks axioms; it is not a Comparator run or a Palomar preflight.

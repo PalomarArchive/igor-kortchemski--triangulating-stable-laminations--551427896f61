@@ -1,0 +1,268 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: "Triangulating stable laminations"
+  description: >-
+    Lean 4 formalization of the theorems, propositions, lemmas and corollaries
+    of "Triangulating stable laminations" by Igor Kortchemski and Cyril Marzouk
+    (Electron. J. Probab. 21 (2016), no. 11), and of the precise claims of most
+    of its remarks. A noncrossing tree with n vertices is drawn in the unit disk
+    on the n-th roots of unity, with probability proportional to the product of
+    the weights w(degree) of its vertices. The results compared with a
+    Mathlib-only statement file are the following. Theorem 1.1: let b > 0 solve
+    sum (k+1)(k-1) w(k+1) b^k = 0, the series being convergent, and assume that the probability law
+    mu(k) proportional to (k+1) w(k+1) b^k belongs to the domain of attraction of
+    a stable law of index alpha in (1, 2]. As n tends to infinity along the
+    n >= 2 for which the total weight is positive, the random tree, as a compact
+    subset of the disk with the Hausdorff topology, converges in law to a random
+    compact set of Hausdorff dimension 1 + 1/alpha almost surely: the Brownian
+    triangulation if alpha = 2, and the uniform alpha-stable triangulation if
+    alpha < 2. Theorem 1.4: the asymptotic number of noncrossing trees with n
+    vertices and all degrees in a set A of positive integers, when the equation
+    sum over k+1 in A of (k+1)(k-1) b^k = 0 has a solution b > 0, which excludes
+    A = {1} and A = {1, 2}, along the n for which there is such a tree. Theorem
+    3.4: for alpha in (1, 2), almost surely, simultaneously for every labelling
+    of the jumps of the stable excursion, the alpha-stable lamination with its
+    faces triangulated from the special vertices given by the labels has
+    dimension 1 + 1/alpha, and the set of endpoints of its chords has dimension
+    1/alpha. The repository also proves, outside the comparison, the other
+    results of the paper, with corrections to Corollary 1.3, Propositions 3.1 and
+    4.6, Theorem 5.1 and Remark 5.2.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60C05, 05C80, 05C05, 60J80, 60F17]
+sources:
+  - title: "Triangulating stable laminations"
+    authors: [Igor Kortchemski, Cyril Marzouk]
+    id: doi:10.1214/16-EJP4559
+    type: paper
+    location: https://doi.org/10.1214/16-EJP4559
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Electronic Journal of Probability 21 (2016), no. 11, 1-31. The
+      formalization follows this published version. The preprint is
+      arXiv:1509.02829v1; FORMALIZATION_REPORT.md gives its numbering and the
+      corrections. The paper is not redistributed in this repository and is not
+      covered by the code license.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f.
+      It provides noncrossing trees and their bijection with decorated plane
+      trees, conditioned Bienayme-Galton-Watson trees, local limit theorems,
+      stable excursions and laminations. It already contains the main part of
+      Propositions 2.1, 3.1, 4.1 and 5.6, Lemmas 4.5 and 5.7, Theorems 4.7, 5.1
+      and 5.4, a version of Proposition 4.6 for dense jump times, and the
+      convergence of uniform noncrossing trees to the Brownian triangulation.
+      The Challenge does not use it.
+status:
+  scope: >-
+    The repository proves 48 theorems: every theorem, proposition, lemma and
+    corollary of the paper, the density of the longest chord of the Brownian
+    triangulation, the precise claims of Remarks 3.2, 3.3, 3.5, 5.2, 5.3, 5.5,
+    5.8 and 5.9, and some added statements. The compared targets, listed in
+    comparator.json and restated in Challenge.lean with Mathlib imports only, are
+    Theorems 1.1, 1.4 and 3.4, with the facts used inside their definitions. The
+    other results are proved but not compared: their statements use definitions
+    of the random-trees library. Outside the scope are Remark 4.4, the converse
+    stated as a belief in Remark 3.3, the informal limit as alpha decreases to 1
+    in Remark 3.5, facts that remarks only recall from other papers, and Section 6.
+  # The sorries of Challenge.lean are deliberate and are not counted here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TriangulatingStableLaminations.theorem1_1
+      file: TriangulatingStableLaminations/Statements/Main.lean
+      comparator_config: comparator.json
+    - declaration: TriangulatingStableLaminations.theorem1_4
+      file: TriangulatingStableLaminations/Statements/Main.lean
+      comparator_config: comparator.json
+    - declaration: TriangulatingStableLaminations.theorem3_4
+      file: TriangulatingStableLaminations/Statements/Triangulations.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents with a coordinating agent
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements
+        were drafted, audited against the paper by independent agents, and
+        approved by the author before proof work, and did not change afterwards.
+        The kernel checked every proof, and independent agents audited the main
+        proofs.
+      prompting_notes: >-
+        Formalize every numbered result of the paper, preserving hypotheses,
+        quantifiers and boundary cases; when a printed statement or argument is
+        faulty, record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Four corrections change printed statements, as FORMALIZATION_REPORT.md records: Corollary
+    1.3 excludes A = {1, 2}; condition (H0) on the coding paths, used in
+    Propositions 3.1 and 4.6, also excludes a negative jump at time 1; Theorem
+    5.1 allows b to be the radius of convergence; Remark 5.2 assumes w(1) > 0 and
+    w(k) > 0 for some k >= 3. Form choices: limits are along the sizes for which
+    the law is defined; the domain of attraction is the convergence in law of the
+    rescaled walk, which the paper's conditions imply; a triangulation is a
+    maximal family of noncrossing chords; the exceptional event of Theorem 3.4
+    does not depend on the labelling. Some proof routes differ from the paper's,
+    as the report explains.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  notes: >-
+    Local checks of 17 December 2026, detailed in FORMALIZATION_REPORT.md: in a
+    fresh clone, strict build, axioms of the 48 theorems, and sandboxed lake
+    comparator on the 88 declarations of comparator.json; on the same sources,
+    replay of the Solution by leanchecker and NanoDa. The statements were audited
+    by agents of two model families and approved by the author before the proofs,
+    and have not changed since. The main proofs were audited by independent
+    agents, the others only checked by the kernel. The official Palomar preflight
+    had not been run on that date.
+alignment:
+  namespace: TriangulatingStableLaminations
+  statements:
+    - source: 'Theorem 1.1'
+      lean: TriangulatingStableLaminations.theorem1_1
+      module: TriangulatingStableLaminations.Statements.Main
+      status: proved
+      note: 'Convergence of simply generated noncrossing trees, with the dimension of the limit; compared'
+    - source: 'Corollary 1.2'
+      lean: TriangulatingStableLaminations.corollary1_2
+      module: TriangulatingStableLaminations.Statements.Main
+      status: proved
+      note: 'Longest chord'
+    - source: 'Formula (1.3)'
+      lean: TriangulatingStableLaminations.longestChord_brownianTriangulation
+      module: TriangulatingStableLaminations.Statements.Main
+      status: proved
+      note: 'Density of the longest chord of the Brownian triangulation'
+    - source: 'Corollary 1.3'
+      lean: TriangulatingStableLaminations.corollary1_3, TriangulatingStableLaminations.corollary1_3_longestChord
+      module: TriangulatingStableLaminations.Statements.Main
+      status: proved
+      note: 'Corrected: A different from {1, 2}'
+    - source: 'Theorem 1.4'
+      lean: TriangulatingStableLaminations.theorem1_4
+      module: TriangulatingStableLaminations.Statements.Main
+      status: proved
+      note: 'Number of noncrossing trees with degrees in A; compared'
+    - source: 'Proposition 2.1'
+      lean: TriangulatingStableLaminations.proposition2_1, TriangulatingStableLaminations.proposition2_1_shape, TriangulatingStableLaminations.proposition2_1_left
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Bijection with decorated plane trees'
+    - source: 'Proposition 3.1'
+      lean: TriangulatingStableLaminations.proposition3_1
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Corrected condition (H0)'
+    - source: 'Theorem 3.4'
+      lean: TriangulatingStableLaminations.theorem3_4
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Dimensions of triangulated stable laminations; compared'
+    - source: 'Proposition 4.1'
+      lean: TriangulatingStableLaminations.proposition4_1
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Continuous invariance principle'
+    - source: 'Corollary 4.2'
+      lean: TriangulatingStableLaminations.corollary4_2
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Conditioned trees with finite variance'
+    - source: 'Corollary 4.3'
+      lean: TriangulatingStableLaminations.corollary4_3
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Prescribed degrees'
+    - source: 'Lemma 4.5'
+      lean: TriangulatingStableLaminations.lemma4_5_i, TriangulatingStableLaminations.lemma4_5_ii
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Positions of the vertices'
+    - source: 'Proposition 4.6'
+      lean: TriangulatingStableLaminations.proposition4_6
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Cadlag invariance principle; corrected condition (H0)'
+    - source: 'Theorem 4.7'
+      lean: TriangulatingStableLaminations.theorem4_7
+      module: TriangulatingStableLaminations.Statements.Triangulations
+      status: proved
+      note: 'Uniform embedding of conditioned trees'
+    - source: 'Theorem 5.1'
+      lean: TriangulatingStableLaminations.theorem5_1, TriangulatingStableLaminations.theorem5_1_exists
+      module: TriangulatingStableLaminations.Statements.SimplyGenerated
+      status: proved
+      note: 'Law of the shape; b may be the radius of convergence'
+    - source: 'Theorem 5.4'
+      lean: TriangulatingStableLaminations.theorem5_4
+      module: TriangulatingStableLaminations.Statements.SimplyGenerated
+      status: proved
+      note: 'Lukasiewicz path of modified trees, periodic laws included'
+    - source: 'Proposition 5.6'
+      lean: TriangulatingStableLaminations.proposition5_6
+      module: TriangulatingStableLaminations.Statements.SimplyGenerated
+      status: proved
+      note: 'Largest subtree of the root'
+    - source: 'Lemma 5.7'
+      lean: TriangulatingStableLaminations.lemma5_7_i, TriangulatingStableLaminations.lemma5_7_ii, TriangulatingStableLaminations.lemma5_7_iii
+      module: TriangulatingStableLaminations.Statements.SimplyGenerated
+      status: proved
+      note: 'Size, root degree, and largest tree of a forest'
+    - source: 'Remark 3.2'
+      lean: TriangulatingStableLaminations.remark3_2
+      module: TriangulatingStableLaminations.Statements.Remarks
+      status: proved
+      note: 'Labels equal to 0'
+    - source: 'Remark 3.3'
+      lean: TriangulatingStableLaminations.remark3_3_square, TriangulatingStableLaminations.remark3_3_triangulated
+      module: TriangulatingStableLaminations.Statements.Remarks
+      status: proved
+      note: 'Laminations not coded by a function'
+    - source: 'Remark 3.5'
+      lean: TriangulatingStableLaminations.remark3_5_stable, TriangulatingStableLaminations.remark3_5_triangulated, TriangulatingStableLaminations.remark3_5_dimensions
+      module: TriangulatingStableLaminations.Statements.Remarks
+      status: proved
+      note: 'Limits as alpha increases to 2, and of the dimensions'
+    - source: 'Remark 5.2'
+      lean: TriangulatingStableLaminations.remark5_2_critical, TriangulatingStableLaminations.remark5_2_Psi, TriangulatingStableLaminations.remark5_2_mean, TriangulatingStableLaminations.remark5_2_exists
+      module: TriangulatingStableLaminations.Statements.Remarks
+      status: proved
+      note: 'Existence and uniqueness of b; hypotheses added'
+    - source: 'Remark 5.3'
+      lean: TriangulatingStableLaminations.remark5_3
+      module: TriangulatingStableLaminations.Statements.Remarks
+      status: proved
+      note: 'Uniform noncrossing trees'
+    - source: 'Remark 5.5'
+      lean: TriangulatingStableLaminations.remark5_5, TriangulatingStableLaminations.remark5_5_trees
+      module: TriangulatingStableLaminations.Statements.Remarks
+      status: proved
+      note: 'The same weights for noncrossing and plane trees'
+    - source: 'Remark 5.8'
+      lean: TriangulatingStableLaminations.remark5_8
+      module: TriangulatingStableLaminations.Statements.Remarks
+      status: proved
+      note: 'Conditioning on the root degree'
+    - source: 'Remark 5.9'
+      lean: TriangulatingStableLaminations.remark5_9, TriangulatingStableLaminations.remark5_9_height
+      module: TriangulatingStableLaminations.Statements.Remarks
+      status: proved
+      note: 'Joint convergence with the height and contour processes'
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.
