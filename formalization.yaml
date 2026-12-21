@@ -17,12 +17,16 @@ project:
     subset of the disk with the Hausdorff topology, converges in law to a random
     compact set of Hausdorff dimension 1 + 1/alpha almost surely: the Brownian
     triangulation if alpha = 2, and the uniform alpha-stable triangulation if
-    alpha < 2. Theorem 1.4: the asymptotic number of noncrossing trees with n
-    vertices and all degrees in a set A of positive integers, when the equation
+    alpha < 2. Theorem 1.4 counts noncrossing trees with n vertices and all
+    degrees in a set A of positive integers. It assumes that the equation
     sum over k+1 in A of (k+1)(k-1) b^k = 0 has a solution b > 0, which excludes
-    A = {1} and A = {1, 2}, along the n for which there is such a tree. Theorem
-    3.4: for alpha in (1, 2), almost surely, simultaneously for every labelling
-    of the jumps of the stable excursion, the alpha-stable lamination with its
+    A = {1} and A = {1, 2}. The asymptotic formula is meaningful only when the
+    sizes n admitting such trees are unbounded, and the limit is taken through
+    those sizes. If 1 is absent from A, no size n >= 2 is admissible, since
+    every tree with at least two vertices has a leaf. For example, when A = {2},
+    every b > 0 solves the equation but no such tree exists.
+    Theorem 3.4: for alpha in (1, 2), almost surely, simultaneously for every
+    labelling of the jumps of the stable excursion, the alpha-stable lamination with its
     faces triangulated from the special vertices given by the labels has
     dimension 1 + 1/alpha, and the set of endpoints of its chords has dimension
     1/alpha. The repository also proves, outside the comparison, the other

@@ -38,12 +38,18 @@ Numbers are those of the version published in the *Electronic Journal of Probabi
 | Theorem 1.1 | [`theorem1_1`](TriangulatingStableLaminations/Statements/Main.lean) | convergence in law of simply generated noncrossing trees; the limit has Hausdorff dimension $1+1/\alpha$ almost surely |
 | Corollary 1.2 | [`corollary1_2`](TriangulatingStableLaminations/Statements/Main.lean), [`longestChord_brownianTriangulation`](TriangulatingStableLaminations/Statements/Main.lean) | convergence in law of the length of the longest chord; explicit density of the limit for $\alpha=2$ |
 | Corollary 1.3 | [`corollary1_3`](TriangulatingStableLaminations/Statements/Main.lean), [`corollary1_3_longestChord`](TriangulatingStableLaminations/Statements/Main.lean) | uniform noncrossing trees with degrees in $A\ne\{1,2\}$ converge to the Brownian triangulation |
-| Theorem 1.4 | [`theorem1_4`](TriangulatingStableLaminations/Statements/Main.lean) | asymptotic number of noncrossing trees with degrees in $A$ |
+| Theorem 1.4 | [`theorem1_4`](TriangulatingStableLaminations/Statements/Main.lean) | asymptotic number of noncrossing trees with degrees in $A$ as $n$ tends to infinity through admissible sizes |
 | Theorem 3.4 | [`theorem3_4`](TriangulatingStableLaminations/Statements/Triangulations.lean) | Hausdorff dimensions of triangulated stable laminations and of their endpoints |
 | Propositions 4.1, 4.6 | [`proposition4_1`](TriangulatingStableLaminations/Statements/Triangulations.lean), [`proposition4_6`](TriangulatingStableLaminations/Statements/Triangulations.lean) | deterministic invariance principles, for continuous and càdlàg coding paths |
 | Corollaries 4.2, 4.3 | [`corollary4_2`](TriangulatingStableLaminations/Statements/Triangulations.lean), [`corollary4_3`](TriangulatingStableLaminations/Statements/Triangulations.lean) | Brownian limit for conditioned Bienaymé–Galton–Watson shapes of finite variance, and for prescribed degrees |
 | Theorem 4.7 | [`theorem4_7`](TriangulatingStableLaminations/Statements/Triangulations.lean) | conditioned Bienaymé–Galton–Watson trees, embedded uniformly |
 | Theorems 5.1, 5.4 | [`theorem5_1`](TriangulatingStableLaminations/Statements/SimplyGenerated.lean), [`theorem5_4`](TriangulatingStableLaminations/Statements/SimplyGenerated.lean) | the shape as a modified Bienaymé–Galton–Watson tree; limit of its Łukasiewicz path |
+
+**Admissible sizes in Theorem 1.4.** A size $n$ is admissible if there is a noncrossing tree on
+$n$ vertices with all degrees in $A$. The limit is nonvacuous only if these sizes are unbounded.
+The existence of a positive solution to $\sum_{k+1\in A}(k+1)(k-1)b^k=0$ alone does not ensure this.
+For example, if $A=\{2\}$, every $b>0$ solves the equation. Whenever $1\notin A$, no size $n\ge 2$
+is admissible because every tree with at least two vertices has a leaf.
 
 The other results are Propositions 2.1, 3.1 and 5.6, Lemmas 4.5 and 5.7, and the claims of Remarks
 3.2, 3.3, 3.5, 5.2, 5.3, 5.5, 5.8 and 5.9. The
