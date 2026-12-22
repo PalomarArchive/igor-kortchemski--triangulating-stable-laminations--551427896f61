@@ -3,11 +3,9 @@
 [![CI](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 The CI badge shows the build of the current `main` (strict build, the Challenge, and the axioms of
-the 48 theorems). On 17 December 2026, the full preflight of
-[Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations,
-[passed on commit `53a0ac5`](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/runs/50145397119);
-later commits change documentation only. Details are in the
-[report](FORMALIZATION_REPORT.md#verification).
+the 48 theorems). See the [Palomar preflight runs](https://github.com/igor-kortchemski/triangulating-stable-laminations/actions/workflows/palomar.yml)
+for mechanical verification by commit and the [report](FORMALIZATION_REPORT.md#verification)
+for details of the original checks.
 
 Lean 4 and Mathlib formalization of *Triangulating stable laminations* by Igor Kortchemski and Cyril
 Marzouk, *Electronic Journal of Probability* 21 (2016), no. 11, 1–31,
@@ -46,7 +44,8 @@ Numbers are those of the version published in the *Electronic Journal of Probabi
 | Theorems 5.1, 5.4 | [`theorem5_1`](TriangulatingStableLaminations/Statements/SimplyGenerated.lean), [`theorem5_4`](TriangulatingStableLaminations/Statements/SimplyGenerated.lean) | the shape as a modified Bienaymé–Galton–Watson tree; limit of its Łukasiewicz path |
 
 **Admissible sizes in Theorem 1.4.** A size $n$ is admissible if there is a noncrossing tree on
-$n$ vertices with all degrees in $A$. The limit is nonvacuous only if these sizes are unbounded.
+$n$ vertices with all degrees in $A$. Theorem 1.4 assumes that admissible sizes are unbounded.
+In Lean, `hsizes` requires the filter of admissible sizes tending to infinity to satisfy `NeBot`.
 The existence of a positive solution to $\sum_{k+1\in A}(k+1)(k-1)b^k=0$ alone does not ensure this.
 For example, if $A=\{2\}$, every $b>0$ solves the equation. Whenever $1\notin A$, no size $n\ge 2$
 is admissible because every tree with at least two vertices has a leaf.
@@ -63,9 +62,8 @@ the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper).
 
 **Compared statements.** [Challenge.lean](Challenge.lean) states Theorems 1.1, 1.4 and 3.4 with
 Mathlib alone, including the definitions of the stable excursion and of the limits, so that they can
-be read without the rest of the project. Lean's Comparator, a program run locally and in
-the Palomar preflight, has checked that the theorems proved here are exactly
-these. The other statements use definitions of random-trees-lean: they are
+be read without the rest of the project. Lean's Comparator checks that the theorems proved here
+match these statements. The other statements use definitions of random-trees-lean: they are
 proved here but not compared.
 
 Not formalized: Remark 4.4 (a comparison of methods), the informal limit of the paths as
@@ -116,9 +114,9 @@ workflow](.github/workflows/lean_action_ci.yml) runs the builds above and checks
 
 The formalization was produced with AI coding agents under the direction of Igor Kortchemski, a
 coauthor of the paper. The statements were drafted, audited against the paper by independent agents
-of two model families, and approved by him before the proofs began. The statements did not change
-after that. The kernel checked every proof, and independent agents audited the main ones. No human
-line-by-line review of the proofs is claimed.
+of two model families, and approved by him before the proofs began. At his request, Theorem 1.4
+now explicitly assumes unbounded admissible sizes. The kernel checked every proof, and independent
+agents audited the main ones. No human line-by-line review of the proofs is claimed.
 
 ## License and citation
 

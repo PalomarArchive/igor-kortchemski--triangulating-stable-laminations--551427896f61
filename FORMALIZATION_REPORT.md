@@ -32,7 +32,7 @@ the statement. All are proved.
 | Corollary 1.2 | Corollary 3 | `corollary1_2` | `Main` | no | |
 | Formula (1.3) | (3) | `longestChord_brownianTriangulation` | `Main` | no | density of the longest chord for $\alpha=2$, cited in the paper |
 | Corollary 1.3 | Example 4 | `corollary1_3`, `corollary1_3_longestChord` | `Main` | no | corrected (C1); the preprint is correct |
-| Theorem 1.4 | Theorem 5 | `theorem1_4` | `Main` | yes | |
+| Theorem 1.4 | Theorem 5 | `theorem1_4` | `Main` | yes | assumes unbounded admissible sizes |
 | Proposition 2.1 | Proposition 6 | `proposition2_1`, `proposition2_1_shape`, `proposition2_1_left` | `Triangulations` | no | the last two characterize the shape and the labels |
 | Proposition 3.1 | Proposition 7 | `proposition3_1` | `Triangulations` | no | condition (H0) corrected (C2) |
 | Theorem 3.4 | Theorem 10 | `theorem3_4` | `Triangulations` | yes | one exceptional event for all labellings |
@@ -121,6 +121,9 @@ The following ones affect no formal statement:
   $Z_n^w>0$, with a noncrossing tree with degrees in $A$, or with positive probability for the size of
   the Bienaymé–Galton–Watson tree, modified at the root or not. Propositions 4.1 and 4.6 and Corollary
   4.3 concern sequences of trees whose sizes tend to infinity.
+- **Theorem 1.4** assumes that arbitrarily large sizes admit a noncrossing tree with degrees in
+  $A$. The hypothesis `hsizes` says that the filter for the limit satisfies `NeBot`. Since every
+  tree with at least two vertices has a leaf, the proof deduces $1\in A$ from this hypothesis.
 - **Noncrossing trees** are drawn on the points $e^{-2i\pi j/n}$, $0\le j<n$. Random compact sets are
   laws on the nonempty compact subsets of the closed disk, with the Hausdorff topology.
 - **Domain of attraction.** `IsAttracted μ α` says that $\mu$ is critical, that $\mu(1)\ne1$, and that the
@@ -172,7 +175,12 @@ A different Lean proof does not check the corresponding argument of the paper.
   scripts and configuration of this repository's first commit, `53a0ac5`; only documentation was
   edited between these runs and that commit. The build, the axioms and `lake comparator` were run in a
   fresh clone, with random-trees-lean built from source. The CI and the Palomar preflight ran the same
-  day on `53a0ac5`. All later commits change documentation only.
+  day on `53a0ac5`.
+- **Theorem 1.4 revision.** On 22 December 2026 the strict build, Challenge build, axiom checks and
+  sandboxed `lake comparator` passed with the explicit `NeBot` hypothesis. Of the 48 theorem types,
+  only `theorem1_4` changed.
+  A separate Lean check confirmed that `hsizes` is equivalent to unboundedness of the admissible
+  sizes and that $A=\{2\}$ cannot satisfy it.
 - **Build and axioms.** The commands of the README pass, with warnings as errors for the library and
   the Solution. Each of the 48 theorems depends on no axiom other than `propext`, `Classical.choice`
   and `Quot.sound`.
@@ -196,7 +204,8 @@ A different Lean proof does not check the corresponding argument of the paper.
 - **Statements.** Independent agents of two model families audited the 48 statements against the paper.
   Most of those outside the remarks were also read back by agents that saw only the Lean text. The
   author approved all of them, corrections included, before the proofs began. A comparison of the
-  declarations after the last proof confirmed that none had changed.
+  declarations after the last proof confirmed that none had changed in the initial release.
+  The author subsequently requested that Theorem 1.4 explicitly assume unbounded admissible sizes.
 - **Proofs.** Independent agents audited, with no mathematical error found, the proofs of Theorems 1.1,
   1.4, 3.4 and 5.4, Proposition 4.6, Corollaries 1.3 and 4.3, Remark 5.9 and the dimensions of the
   limits. These audits covered the code of this repository, not that of random-trees-lean, and came

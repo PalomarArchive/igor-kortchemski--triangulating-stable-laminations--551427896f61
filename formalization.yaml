@@ -20,8 +20,8 @@ project:
     alpha < 2. Theorem 1.4 counts noncrossing trees with n vertices and all
     degrees in a set A of positive integers. It assumes that the equation
     sum over k+1 in A of (k+1)(k-1) b^k = 0 has a solution b > 0, which excludes
-    A = {1} and A = {1, 2}. The asymptotic formula is meaningful only when the
-    sizes n admitting such trees are unbounded, and the limit is taken through
+    A = {1} and A = {1, 2}. It also assumes that the sizes n admitting such
+    trees are unbounded (the NeBot hypothesis). The limit is taken through
     those sizes. If 1 is absent from A, no size n >= 2 is admissible, since
     every tree with at least two vertices has a leaf. For example, when A = {2},
     every b > 0 solves the equation but no such tree exists.
@@ -100,7 +100,8 @@ automation:
       tool_setup: >-
         Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements
         were drafted, audited against the paper by independent agents, and
-        approved by the author before proof work, and did not change afterwards.
+        approved by the author before proof work. The author later requested
+        the explicit hypothesis of unbounded admissible sizes in Theorem 1.4.
         The kernel checked every proof, and independent agents audited the main
         proofs.
       prompting_notes: >-
@@ -118,8 +119,9 @@ fidelity:
     1.3 excludes A = {1, 2}; condition (H0) on the coding paths, used in
     Propositions 3.1 and 4.6, also excludes a negative jump at time 1; Theorem
     5.1 allows b to be the radius of convergence; Remark 5.2 assumes w(1) > 0 and
-    w(k) > 0 for some k >= 3. Form choices: limits are along the sizes for which
-    the law is defined; the domain of attraction is the convergence in law of the
+    w(k) > 0 for some k >= 3. Limits are along the sizes for which the law is
+    defined. Theorem 1.4 explicitly requires unbounded admissible sizes.
+    The domain of attraction is the convergence in law of the
     rescaled walk, which the paper's conditions imply; a triangulation is a
     maximal family of noncrossing chords; the exceptional event of Theorem 3.4
     does not depend on the labelling. Some proof routes differ from the paper's,
@@ -130,12 +132,14 @@ review:
     Local checks of 17 December 2026, detailed in FORMALIZATION_REPORT.md: in a
     fresh clone, strict build, axioms of the 48 theorems, and sandboxed lake
     comparator on the 88 declarations of comparator.json; on the same sources,
-    replay of the Solution by leanchecker and NanoDa. The statements were audited
-    by agents of two model families and approved by the author before the proofs,
-    and have not changed since. The main proofs were audited by independent
-    agents, the others only checked by the kernel. On the same day, the CI
-    and the full mechanical Palomar preflight, run by the maintainer, passed on
-    commit 53a0ac5; later commits change documentation only.
+    replay of the Solution by leanchecker and NanoDa. CI and the full mechanical
+    Palomar preflight passed on commit 53a0ac5. Agents of two model families
+    audited the original statements and the author approved them before the
+    proofs. Independent agents audited the main proofs. The remaining proofs
+    were checked only by the kernel. On 22 December 2026 the strict build,
+    Challenge build, axiom checks and sandboxed lake comparator passed with
+    the explicit NeBot hypothesis. Only the type of Theorem 1.4 changed among
+    the 48 theorems.
 alignment:
   namespace: TriangulatingStableLaminations
   statements:
@@ -163,7 +167,7 @@ alignment:
       lean: TriangulatingStableLaminations.theorem1_4
       module: TriangulatingStableLaminations.Statements.Main
       status: proved
-      note: 'Number of noncrossing trees with degrees in A; compared'
+      note: 'Asymptotic count of noncrossing trees with degrees in A along an unbounded set of admissible sizes (compared)'
     - source: 'Proposition 2.1'
       lean: TriangulatingStableLaminations.proposition2_1, TriangulatingStableLaminations.proposition2_1_shape, TriangulatingStableLaminations.proposition2_1_left
       module: TriangulatingStableLaminations.Statements.Triangulations

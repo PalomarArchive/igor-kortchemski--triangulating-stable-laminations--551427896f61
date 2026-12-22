@@ -756,18 +756,18 @@ private theorem enum_rpow_scale {q n : ℕ} (hq : 0 < q) :
 /-! ## Enumeration asymptotics -/
 
 open Classical in
-/-- Theorem 1.4, along sizes admitting a noncrossing tree with degrees in `A`. -/
+/-- Theorem 1.4, assuming the sizes admitting a noncrossing tree with degrees in `A` are unbounded. -/
 theorem theorem1_4 {A : Set ℕ} (h0 : 0 ∉ A) {b : ℝ} (hb : 0 < b)
     (hroot : HasSum
-      (fun k : ℕ => if k + 1 ∈ A then ((k : ℝ) + 1) * ((k : ℝ) - 1) * b ^ k else 0) 0) :
+      (fun k : ℕ => if k + 1 ∈ A then ((k : ℝ) + 1) * ((k : ℝ) - 1) * b ^ k else 0) 0)
+    (hsizes : (along fun n => (degreeConstrained A n).Nonempty).NeBot) :
     Tendsto (fun n : ℕ => ((degreeConstrained A n).ncard : ℝ) /
         (enumConst A b * (sumPred A (fun k => ((k : ℝ) + 1) * b ^ ((k : ℤ) - 1))) ^ (n - 1) *
           (n : ℝ) ^ (-(3 / 2) : ℝ)))
       (along fun n => (degreeConstrained A n).Nonempty) (𝓝 1) := by
-  by_cases h1 : 1 ∈ A
-  swap
-  · rw [enum_empty_filter h1]
-    exact tendsto_bot
+  have h1 : 1 ∈ A := by
+    by_contra h
+    exact hsizes.ne (enum_empty_filter h)
   obtain ⟨j, hj, hjA⟩ := enum_has_large h1 hroot
   have hA1 : A ≠ {1} := fun he => by
     have hh : j + 1 = 1 := Set.mem_singleton_iff.mp (he ▸ hjA)

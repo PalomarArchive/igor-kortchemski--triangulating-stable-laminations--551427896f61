@@ -123,18 +123,19 @@ theorem theorem1_4_root {A : Set ℕ} (h0 : 0 ∉ A) (h1 : 1 ∈ A) (hA1 : A ≠
   exact Proofs.theorem1_4_root h0 h1 hA1 hA
 
 open Classical in
-/-- Theorem 1.4, for a set `A` of positive integers: asymptotic number of noncrossing trees with `n`
-vertices and degrees in `A`, along
-the integers `n` for which there is one. It is `K_A (∑_{k+1 ∈ A} (k+1) b^(k-1))^(n-1) n^(-3/2)`, where
+/-- Theorem 1.4. For a set `A` of positive integers, assume the sizes `n` admitting a noncrossing
+tree with degrees in `A` are unbounded. Along these sizes, the number of such trees is asymptotic to
+`K_A (∑_{k+1 ∈ A} (k+1) b^(k-1))^(n-1) n^(-3/2)`, where
 `b` is the solution of `∑_{k+1 ∈ A} (k+1)(k-1) b^k = 0` and `K_A` is `enumConst A b`. The existence
 of `b` excludes `A = {1}` and `A = {1,2}`. -/
 theorem theorem1_4 {A : Set ℕ} (h0 : 0 ∉ A) {b : ℝ} (hb : 0 < b)
     (hroot : HasSum
-      (fun k : ℕ => if k + 1 ∈ A then ((k : ℝ) + 1) * ((k : ℝ) - 1) * b ^ k else 0) 0) :
+      (fun k : ℕ => if k + 1 ∈ A then ((k : ℝ) + 1) * ((k : ℝ) - 1) * b ^ k else 0) 0)
+    (hsizes : (along fun n => (degreeConstrained A n).Nonempty).NeBot) :
     Tendsto (fun n : ℕ => ((degreeConstrained A n).ncard : ℝ) /
         (enumConst A b * (sumPred A (fun k => ((k : ℝ) + 1) * b ^ ((k : ℤ) - 1))) ^ (n - 1) *
           (n : ℝ) ^ (-(3 / 2) : ℝ)))
       (along fun n => (degreeConstrained A n).Nonempty) (𝓝 1) := by
-  exact Proofs.theorem1_4 h0 hb hroot
+  exact Proofs.theorem1_4 h0 hb hroot hsizes
 
 end TriangulatingStableLaminations
