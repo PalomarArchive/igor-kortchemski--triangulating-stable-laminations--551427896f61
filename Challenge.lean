@@ -607,8 +607,12 @@ theorem uniformStableTriangulationLawOf._proof_1 : ∀ (θ : ℝ) (e : ℕ → D
     IsProbabilityMeasure (((levyExcLaw θ : Measure (D 1 ℝ)).prod
       (Measure.infinitePi fun _ : ℕ => (volume : Measure unitInterval))).map
         (fun p => triangulatedCompacts p.1 (seqJumpLabellingOf e p.1 p.2))) := by sorry
-/-- The law of `L(X^ex_θ, ℓ)`, the labels `ℓ` of the positive jumps being independent, uniform on `[0,1]`
-and independent of the excursion `X^ex_θ`. The sequence `e` enumerates the jump times. -/
+/-- The pushforward of the product of the excursion law and the law of an independent sequence of
+uniform labels on `[0,1]` by `(Z, ω) ↦ triangulatedCompacts Z (seqJumpLabellingOf e Z ω)`.
+For `1 < θ < 2`, this is the law of `L(X^ex_θ, ℓ)` with independent uniform labels on the
+positive jumps conditional on the excursion, provided `e` covers every positive jump almost surely
+under the excursion law and the displayed compact-valued map is almost everywhere measurable under
+the product law. If this measurability condition fails, `Measure.map` returns its default Dirac mass. -/
 noncomputable def uniformStableTriangulationLawOf (θ : ℝ)
     (e : ℕ → D 1 ℝ → unitInterval) : ProbabilityMeasure (NonemptyCompacts ClosedDisk) :=
   ⟨((levyExcLaw θ : Measure (D 1 ℝ)).prod

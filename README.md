@@ -24,9 +24,14 @@ proportional to $\prod_u w(\deg u)$, for weights $w$, and studies its limit as a
 the disk. The shape of the tree is close to a critical Bienaymé–Galton–Watson tree, whose offspring
 law is given by $w$. When this law is in the domain of attraction of a stable law of index
 $\alpha\in(1,2]$, the random tree converges. If $\alpha=2$, the limit is the Brownian triangulation,
-the set of chords coded by the Brownian excursion. If $\alpha<2$, it is obtained from the stable
-lamination, coded in the same way by the stable excursion, by joining a uniform vertex of each face to
-all the others.
+the set of chords coded by the Brownian excursion. If $\alpha<2$, the limit is a triangulation of
+the lamination coded by the stable excursion $Z$. Its base chords follow the first-return rule.
+For $s<t$, join the circle points at times $s$ and $t$ when
+$t=\inf\{r>s:Z(r)\le Z(s-)\}$, where $Z(s-)$ is the left limit at $s$. Take the closure
+of these chords together with the unit circle. Each positive jump at time $u$ receives an
+independent uniform label $U_u\in[0,1]$, sampled independently of the excursion. In the
+corresponding face, use the vertex at the first time $r\ge u$ with
+$Z(r)\le Z(u)-U_u\bigl(Z(u)-Z(u-)\bigr)$ and join it to every other vertex of that face.
 
 Numbers are those of the version published in the *Electronic Journal of Probability*. Names are in the namespace
 `TriangulatingStableLaminations`, in the folder [Statements](TriangulatingStableLaminations/Statements).
